@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, #ffd1dc, #f78fb3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  text-align: center;
+  padding: 20px;
+  max-width: 90%;
+  z-index: 2;
+}
+
+.bear {
+  font-size: 64px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(36px, 8vw, 56px);
+  color: #b1124c;
+  margin: 20px 0 10px;
+}
+
+.subtitle {
+  font-style: italic;
+  color: #7a1c3b;
+  margin-bottom: 30px;
+}
+
+.closing {
+  margin-top: 25px;
+  font-size: 14px;
+  color: #7a1c3b;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 35px;
+}
+
+#yesBtn {
+  padding: 16px 38px;
+  font-size: 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255,77,109,0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#yesBtn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255,77,109,0.9);
+}
+
+#noBtn {
+  padding: 12px 26px;
+  font-size: 16px;
+  border-radius: 999px;
+  background: white;
+  border: 2px solid #c9184a;
+  color: #c9184a;
+  cursor: pointer;
+  position: relative;
+}
+
+.hearts {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -40px;
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Celebration */
+.celebration {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ffccd5, #ff8fab);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.celebration h2 {
+  font-size: clamp(40px, 10vw, 80px);
+  color: #b1124c;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.spin {
+  font-size: 60px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 14px;
+  background: red;
+  top: -20px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container" id="mainContent">
+  <div class="bear">🧸</div>
+  <h1>Will You Be My Valentine, Sarika?</h1>
+  <div class="subtitle">You are always special to me</div>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div class="closing">
+    Every love story is beautiful, but ours is my favourite
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <h2>Yayyyy!!</h2>
+  <div class="spin">💃🕺</div>
+  <p style="font-size:20px;color:#7a1c3b;">I knew you'd say yes...</p>
+</div>
+
+<script>
+const heartsContainer = document.getElementById("hearts");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const mainContent = document.getElementById("mainContent");
+const celebration = document.getElementById("celebration");
+
+const messages = [
+  "Nope, not an option!",
+  "Try again!",
+  "You sure about that?",
+  "Not happening!",
+  "Think again!"
+];
+let msgIndex = 0;
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "❤️";
+  const size = Math.random() * 24 + 16;
+  heart.style.fontSize = size + "px";
+  heart.style.left = Math.random() * 100 + "vw";
+  const duration = Math.random() * 6 + 6;
+  heart.style.animationDuration = duration + "s";
+  heartsContainer.appendChild(heart);
+  setTimeout(() => heart.remove(), duration * 1000);
+}
+
+let heartInterval = setInterval(() => {
+  if (document.querySelectorAll('.heart').length < 15) createHeart();
+}, 500);
+
+// No button runaway
+function moveNoButton() {
+  const yesRect = yesBtn.getBoundingClientRect();
+  const padding = 20;
+  let x, y;
+
+  do {
+    x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  } while (
+    x + noBtn.offsetWidth + padding > yesRect.left &&
+    x < yesRect.right + padding &&
+    y + noBtn.offsetHeight + padding > yesRect.top &&
+    y < yesRect.bottom + padding
+  );
+
+  noBtn.style.position = "fixed";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.textContent = messages[msgIndex % messages.length];
+  msgIndex++;
+}
+
+noBtn.addEventListener("click", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+// Yes button
+yesBtn.addEventListener("click", () => {
+  mainContent.style.display = "none";
+  clearInterval(heartInterval);
+  heartsContainer.innerHTML = "";
+  celebration.style.display = "flex";
+  launchConfetti();
+});
+
+// Confetti
+function launchConfetti() {
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
